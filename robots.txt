@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ezio-auditore72.github.io/Argos-Team/sitemap.xml

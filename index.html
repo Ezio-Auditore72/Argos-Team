@@ -2,16 +2,21 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080b15">
   <meta name="description" content="ARGOS TEAM؛ سازنده وب‌سایت و آموزش‌ها، با به‌روزرسانی وب‌سایت توسط AV72 Studio؛ فضای یادگیری علوم کامپیوتر، شبکه، برنامه‌نویسی و امنیت سایبری.">
   <meta name="author" content="ARGOS TEAM">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ARGOS TEAM | Created by ARGOS TEAM · Updated by AV72 Studio">
   <meta property="og:description" content="دانش، ساختن، محافظت؛ ساخته‌شده توسط ARGOS TEAM و به‌روزرسانی‌شده توسط AV72 Studio.">
   <meta name="twitter:card" content="summary">
   <title>ARGOS TEAM | Created by ARGOS TEAM · Updated by AV72 Studio</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ARGOS TEAM","url":"https://ezio-auditore72.github.io/Argos-Team/","description":"فضای یادگیری و مهارت‌آموزی در حوزه علوم کامپیوتر، شبکه، برنامه‌نویسی و امنیت سایبری.","foundingOrganization":{"@type":"Organization","name":"ARGOS TEAM"},"provider":{"@type":"Organization","name":"ARGOS TEAM"}}</script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="canonical" href="https://ezio-auditore72.github.io/Argos-Team/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -34,8 +39,9 @@
       <a class="nav-link active" href="#home">خانه</a>
       <a class="nav-link" href="#courses">کتابخانه آموزش</a>
       <a class="nav-link" href="#about">درباره پروژه</a>
+      <a class="nav-link" href="./academy.html">آکادمی</a>
     </nav>
-    <a class="header-cta" href="#courses">شروع یادگیری <span aria-hidden="true">↗</span></a>
+    <div class="header-actions"><a class="header-cta" href="./academy.html">ورود به آکادمی <span aria-hidden="true">↗</span></a><button id="theme-toggle" class="quiet-btn" type="button" aria-label="فعال‌کردن پوسته روشن">☼</button></div>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="بازکردن منو" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -99,7 +105,7 @@
   <footer class="footer">
     <a class="footer-brand" href="#top">ARGOS <b>TEAM</b></a>
     <span class="footer-byline">Created by <b>ARGOS TEAM</b> · Website updates by <b>AV72 Studio</b></span>
-    <button id="cookie-settings" class="cookie-settings-link" type="button">تنظیمات کوکی</button><a href="#top" class="back-top">بازگشت به بالا ↑</a>
+    <a class="cookie-settings-link" href="./academy.html#settings">تنظیمات و امکانات آکادمی</a><button id="cookie-settings" class="cookie-settings-link" type="button">تنظیمات کوکی</button><a href="./editor.html" class="cookie-settings-link">ویرایشگر محتوا</a><a href="#top" class="back-top">بازگشت به بالا ↑</a>
   </footer>
 
   <dialog id="lesson-dialog" class="lesson-dialog" aria-labelledby="dialog-title">
@@ -117,14 +123,16 @@
     <div id="lesson-detail" class="reader-layout"></div>
   </dialog>
   <section class="cookie-consent" id="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
-    <div class="cookie-copy"><span class="cookie-kicker">PRIVACY & COMFORT</span><h2 id="cookie-title">تنظیمات کوکی و ذخیره‌سازی</h2>
-      <p>برای حفظ تنظیمات ضروری مثل وضعیت رضایت و امکاناتی مانند ادامه مطالعه، از ذخیره‌سازی محلی مرورگر استفاده می‌کنیم. در این نسخه ابزار تبلیغاتی یا تحلیل‌گر شخص ثالث فعال نیست.</p>
+    <div class="cookie-copy"><span class="cookie-kicker">PRIVACY & COMFORT</span><h2 id="cookie-title">تنظیمات حریم خصوصی</h2>
+      <p>برای امکاناتی که خودت استفاده می‌کنی (مثل یادداشت و پیشرفت)، داده در حافظه محلی مرورگر می‌ماند. ترجیحات ظاهری اختیاری است؛ هیچ ابزار تحلیل‌گر یا تبلیغاتی شخص ثالث فعال نیست.</p>
       <button class="cookie-details-link" id="cookie-details" type="button">جزئیات بیشتر</button>
-      <p class="cookie-details" id="cookie-details-text" hidden>رضایت شما در یک کوکی فنی با نام argos_consent ذخیره می‌شود. نشان‌کردن درس‌ها و محل مطالعه نیز در حافظه محلی همین مرورگر نگهداری می‌شود. پاک‌کردن داده‌های سایت این اطلاعات را حذف می‌کند.</p>
+      <p class="cookie-details" id="cookie-details-text" hidden>کوکی argos_consent فقط انتخاب دسته‌بندی را نگه می‌دارد. یادداشت‌ها، تمرین‌ها و پیشرفت با اقدام خود کاربر در همین مرورگر ذخیره می‌شوند؛ این داده‌ها به سرور ارسال نمی‌شوند. پاک‌کردن داده‌های سایت آن‌ها را حذف می‌کند. رمز عبور یا داده حساس وارد نکنید.</p>
+      <div class="cookie-category-list" id="cookie-categories"><label><input type="checkbox" checked disabled> ضروری (همیشه فعال)</label><label><input id="cookie-preferences" type="checkbox" checked> ترجیحات و تجربه کاربری</label><label class="muted"><input type="checkbox" disabled> تحلیل آماری (در این نسخه فعال نیست)</label><label class="muted"><input type="checkbox" disabled> تبلیغات (در این نسخه فعال نیست)</label></div>
     </div>
-    <div class="cookie-actions"><button class="cookie-btn cookie-accept" id="cookie-accept" type="button">تأیید و ادامه</button><button class="cookie-btn cookie-essential" id="cookie-essential" type="button">فقط موارد ضروری</button></div>
+    <div class="cookie-actions"><button class="cookie-btn cookie-accept" id="cookie-accept" type="button">پذیرش تنظیمات موجود</button><button class="cookie-btn cookie-essential" id="cookie-essential" type="button">فقط ضروری‌ها</button><button class="cookie-btn cookie-essential" id="cookie-save-preferences" type="button">ذخیره انتخاب من</button></div>
   </section>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./site.js"></script>
 </body>
 </html>

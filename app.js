@@ -1,4 +1,6 @@
-import lessons, { getCategories, totalLessons } from './lessons.js';
+import baseLessons, { totalLessons } from './lessons.js';
+let lessons = baseLessons;
+const getCurrentCategories = () => [...new Set(lessons.map(item => item.category))];
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const grid = $('#lesson-grid');
@@ -10,7 +12,6 @@ const toast = $('#toast');
 const completedKey = 'argos-team-completed-v1';
 const positionKey = 'argos-team-reading-position-v1';
 const favoriteKey = 'argos-team-favorites-v1';
-const consentCookie = 'argos_consent';
 
 let activeCategory = 'همه';
 let favoritesOnly = false;
@@ -78,10 +79,10 @@ function showToast(message) {
 }
 
 $('#lesson-count').textContent = fa(totalLessons);
-$('#category-count').textContent = fa(getCategories().length);
+$('#category-count').textContent = fa(getCurrentCategories().length);
 
 function renderFilters() {
-  const names = ['همه', ...getCategories()];
+  const names = ['همه', ...getCurrentCategories()];
   filters.innerHTML = names.map((name, index) => {
     const selected = name === activeCategory;
     const count = name === 'همه' ? lessons.length : lessons.filter(item => item.category === name).length;
@@ -127,7 +128,7 @@ function renderLessons() {
   }
 
   grid.innerHTML = list.map((item, index) => {
-    const categoryIndex = Math.max(0, getCategories().indexOf(item.category));
+    const categoryIndex = Math.max(0, getCurrentCategories().indexOf(item.category));
     return `
     <article class="lesson-card reveal-card" data-id="${Number(item.id)}" tabindex="0" role="button" aria-label="مطالعه ${escapeHTML(item.title)}" style="--i:${index % 9};--category-accent:${categoryAccents[categoryIndex % categoryAccents.length]}">
       <div class="card-top"><span class="number">${String(item.id).padStart(2, '0')}</span><div class="card-badges"><button class="favorite-toggle ${favorites[item.id] ? 'is-favorite' : ''}" type="button" data-favorite="${Number(item.id)}" aria-label="${favorites[item.id] ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}" aria-pressed="${Boolean(favorites[item.id])}">${favorites[item.id] ? '♥' : '♡'}</button><span class="level">${escapeHTML(item.level)}</span></div></div>
@@ -412,40 +413,39 @@ if ('IntersectionObserver' in window) {
 }
 
 
-// Privacy notice: this build uses only essential consent storage and local browser
-// storage for reading progress. No analytics or advertising cookies are installed.
-function getCookie(name) {
-  const prefix = `${name}=`;
-  return document.cookie.split(';').map(part => part.trim()).find(part => part.startsWith(prefix))?.slice(prefix.length) || '';
-}
-function saveConsent(value) {
-  const secure = location.protocol === 'https:' ? '; Secure' : '';
-  document.cookie = `${consentCookie}=${encodeURIComponent(value)}; Max-Age=${60 * 60 * 24 * 180}; Path=/; SameSite=Lax${secure}`;
-  $('#cookie-consent').hidden = true;
-  showToast('تنظیمات حریم خصوصی ذخیره شد.');
-}
-function setupCookieConsent() {
-  const banner = $('#cookie-consent');
-  if (!banner) return;
-  if (!getCookie(consentCookie)) banner.hidden = false;
-  $('#cookie-accept').addEventListener('click', () => saveConsent('acknowledged'));
-  $('#cookie-essential').addEventListener('click', () => saveConsent('essential-only'));
-  $('#cookie-settings').addEventListener('click', () => {
-    banner.hidden = false;
-    $('#cookie-title').focus?.();
+async function initializeLibrary() {
+  let overrides = {};
+  try {
+    const response = await fetch('./content.json', { cache: 'no-cache' });
+    if (response.ok) {
+      const publicContent = await response.json();
+      if (publicContent?.schemaVersion === 1 && publicContent.lessonOverrides && typeof publicContent.lessonOverrides === 'object' && !Array.isArray(publicContent.lessonOverrides)) {
+        overrides = { ...publicContent.lessonOverrides };
+      }
+    }
+  } catch { /* The original lesson catalogue remains available offline. */ }
+  // Local editor drafts also apply offline; they are browser-local preview data, not published content.
+  try {
+    const localDraft = JSON.parse(localStorage.getItem('argos-editor-draft-v1') || 'null');
+    if (localDraft?.schemaVersion === 1 && localDraft.lessonOverrides && typeof localDraft.lessonOverrides === 'object' && !Array.isArray(localDraft.lessonOverrides)) {
+      overrides = { ...overrides, ...localDraft.lessonOverrides };
+    }
+  } catch { /* ignore malformed local editor drafts */ }
+  lessons = baseLessons.map(lesson => {
+    const candidate = { ...lesson, ...(overrides[lesson.id] || overrides[String(lesson.id)] || {}), id: lesson.id, slug: lesson.slug };
+    if (!Array.isArray(candidate.objectives)) candidate.objectives = lesson.objectives;
+    if (!Array.isArray(candidate.sections)) candidate.sections = lesson.sections;
+    if (!Array.isArray(candidate.quiz)) candidate.quiz = lesson.quiz;
+    if (typeof candidate.category !== 'string' || !candidate.category.trim()) candidate.category = lesson.category;
+    if (typeof candidate.title !== 'string' || !candidate.title.trim()) candidate.title = lesson.title;
+    return candidate;
   });
-  $('#cookie-details').addEventListener('click', () => {
-    const details = $('#cookie-details-text');
-    details.hidden = !details.hidden;
-    $('#cookie-details').textContent = details.hidden ? 'جزئیات بیشتر' : 'بستن جزئیات';
-  });
+  $('#lesson-count').textContent = fa(lessons.length);
+  $('#category-count').textContent = fa(getCurrentCategories().length);
+  renderFilters();
+  renderLessons();
+  observeReveals();
+  const directLesson = window.location.hash.match(/^#lesson-(\d+)$/);
+  if (directLesson) openLesson(Number(directLesson[1]));
 }
-
-renderFilters();
-renderLessons();
-observeReveals();
-setupCookieConsent();
-
-// A direct lesson URL such as #lesson-8 opens that lesson on arrival.
-const directLesson = window.location.hash.match(/^#lesson-(\d+)$/);
-if (directLesson) openLesson(Number(directLesson[1]));
+initializeLibrary().catch(error => { console.error('ARGOS library initialization failed:', error); renderFilters(); renderLessons(); observeReveals(); });

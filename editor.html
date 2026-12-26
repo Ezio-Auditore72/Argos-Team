@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b15"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="ویرایشگر محتوای استاتیک ARGOS TEAM؛ آماده‌سازی محتوای آموزشی برای انتشار از طریق GitHub Pages.">
+  <link rel="canonical" href="https://ezio-auditore72.github.io/Argos-Team/editor.html"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./editor.css">
+  <title>ویرایشگر محتوای ARGOS TEAM</title>
+</head>
+<body class="editor-page">
+  <a class="skip-link" href="#editor-main">رفتن به محتوای اصلی</a>
+  <header class="topbar editor-topbar"><a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 7 15l6 2-4 9 10-5 5 7 5-7 10 5-4-9 6-2L24 4Z"/><path d="m18 30 6 13 6-13M16 17l8 5 8-5"/></svg></span><span class="brand-lockup"><span class="brand-name">ARGOS <b>TEAM</b></span><span class="brand-byline">CONTENT WORKSPACE</span></span></a><div class="editor-header-actions"><a class="text-btn" href="./academy.html">بازگشت به آکادمی ↗</a><button id="theme-toggle" class="quiet-btn" type="button" aria-label="تغییر پوسته">☼</button></div></header>
+  <main id="editor-main" class="editor-shell">
+    <section class="editor-intro"><div class="eyebrow">STATIC CONTENT MANAGEMENT</div><h1>مدیریت محتوا <span>ARGOS</span></h1><p>ویرایش درس‌ها، آزمون‌ها، مسیرها و اطلاعیه‌ها و آماده‌سازی فایل محتوای قابل انتشار در GitHub Pages.</p></section>
+    <div class="editor-warning"><strong>محدودیت مهم GitHub Pages</strong><p>این ابزار یک ویرایشگر محلی در مرورگر است، نه پنل مدیریت امن و آنلاین. رمز ورود مدیر یا اطلاعات حساس وارد نکن. تغییرات ابتدا فقط در همین دستگاه ذخیره می‌شوند؛ برای انتشار عمومی باید فایل خروجی <code>content.json</code> را در ریشه مخزن GitHub جایگزین کنی. ویرایشگر به‌تنهایی چیزی را به GitHub ارسال نمی‌کند.</p></div>
+    <section class="editor-stats" aria-label="آمار محتوا"><div><span>تعداد درس‌ها</span><strong id="editor-lesson-count">۰</strong></div><div><span>اطلاعیه‌ها</span><strong id="editor-announcement-count">۰</strong></div><div><span>نسخه قالب</span><strong>۱.۰</strong></div></section>
+    <section class="editor-panel">
+      <div class="editor-section-heading"><div><div class="eyebrow">LESSON CMS</div><h2>مدیریت درس‌ها</h2><p>عنوان، خلاصه، سطح، تمرین، اهداف، فصل‌ها و بانک سؤال هر درس را ویرایش کن.</p></div></div>
+      <div class="editor-grid">
+        <div class="editor-field full"><label for="lesson-picker">انتخاب درس</label><select id="lesson-picker"></select></div>
+        <div class="editor-field"><label for="lesson-title">عنوان درس</label><input id="lesson-title" type="text"></div>
+        <div class="editor-field"><label for="lesson-category">حوزه آموزشی</label><input id="lesson-category" type="text"></div>
+        <div class="editor-field"><label for="lesson-level">سطح</label><select id="lesson-level"><option>مقدماتی</option><option>متوسط</option><option>پیشرفته</option></select></div>
+        <div class="editor-field"><label for="lesson-duration">مدت مطالعه</label><input id="lesson-duration" type="text"></div>
+        <div class="editor-field full"><label for="lesson-summary">خلاصه</label><textarea id="lesson-summary" rows="2"></textarea></div>
+        <div class="editor-field full"><label for="lesson-practice">تمرین عملی</label><textarea id="lesson-practice" rows="3"></textarea></div>
+        <div class="editor-field full"><label for="lesson-objectives">اهداف آموزشی (JSON Array)</label><textarea id="lesson-objectives" class="json-field" rows="5" spellcheck="false"></textarea></div>
+        <div class="editor-field full"><label for="lesson-sections">فصل‌ها و محتوا (JSON Array)</label><textarea id="lesson-sections" class="json-field" rows="10" spellcheck="false"></textarea></div>
+        <div class="editor-field full"><label for="lesson-quiz">بانک سؤال درس (JSON Array)</label><textarea id="lesson-quiz" class="json-field" rows="9" spellcheck="false"></textarea></div>
+      </div>
+      <div class="editor-actions"><button id="save-lesson" class="primary-btn" type="button">ذخیره تغییرات درس</button><button id="reset-lesson" class="secondary-btn" type="button">بازنشانی فرم</button></div>
+      <p class="editor-status" id="lesson-status" role="status">تغییرات ذخیره نشده است.</p>
+    </section>
+    <section class="editor-panel">
+      <div class="editor-section-heading"><div><div class="eyebrow">COURSE PATHS</div><h2>توضیحات مسیرهای یادگیری</h2><p>عنوان و توضیح هر حوزه در کارت‌های آکادمی نمایش داده می‌شود.</p></div></div>
+      <div class="editor-field"><label for="course-metadata">اطلاعات مسیرها (JSON Object)</label><textarea id="course-metadata" class="json-field" rows="9" spellcheck="false"></textarea></div>
+      <div class="editor-actions"><button id="save-course-meta" class="secondary-btn" type="button">ذخیره توضیحات مسیرها</button></div>
+    </section>
+    <section class="editor-panel">
+      <div class="editor-section-heading"><div><div class="eyebrow">ANNOUNCEMENTS & FAQ</div><h2>اطلاعیه‌ها و پرسش‌های متداول</h2><p>این داده‌ها به‌صورت عمومی در آکادمی نمایش داده می‌شوند؛ اطلاعات شخصی در آن‌ها قرار نده.</p></div></div>
+      <div class="editor-field"><label for="announcements-json">اطلاعیه‌ها (JSON Array)</label><textarea id="announcements-json" class="json-field" rows="9" spellcheck="false"></textarea></div>
+      <div class="editor-field"><label for="faqs-json">پرسش‌های متداول (JSON Array)</label><textarea id="faqs-json" class="json-field" rows="9" spellcheck="false"></textarea></div>
+      <div class="editor-field"><label for="instructors-json">مدرسین و همکاران آموزشی (JSON Array)</label><textarea id="instructors-json" class="json-field" rows="9" spellcheck="false"></textarea></div>
+      <div class="editor-actions"><button id="save-announcements" class="secondary-btn" type="button">ذخیره اطلاعیه‌ها و FAQ</button></div>
+    </section>
+    <section class="editor-panel publish-panel">
+      <div class="editor-section-heading"><div><div class="eyebrow">EXPORT & PUBLISH</div><h2>خروجی و انتشار</h2><p>بعد از ذخیره و بازبینی، فایل JSON را دانلود و در مخزن بارگذاری کن.</p></div></div>
+      <div class="publish-steps"><div><b>۱</b><span>فایل <code>content.json</code> را خروجی بگیر.</span></div><div><b>۲</b><span>در مخزن <code>Argos-Team</code>، فایل هم‌نام ریشه را جایگزین کن.</span></div><div><b>۳</b><span>تغییر را روی یک شاخه جدا Commit کن و پس از بررسی، Pull Request را Merge کن.</span></div></div>
+      <div class="editor-actions"><button id="export-content" class="primary-btn" type="button">دانلود content.json</button><label class="file-import-btn">واردکردن فایل JSON <input id="import-content" type="file" accept="application/json,.json" hidden></label><button id="preview-academy" class="secondary-btn" type="button">پیش‌نمایش در آکادمی ↗</button></div>
+      <p id="export-status" class="editor-status" role="status">آخرین خروجی هنوز ساخته نشده است.</p>
+    </section>
+    <footer class="editor-footer"><a href="./index.html">ARGOS TEAM</a><span>Created by ARGOS TEAM · Website updates by AV72 Studio</span><a href="https://github.com/Ezio-Auditore72/Argos-Team" target="_blank" rel="noopener noreferrer">مخزن GitHub ↗</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./editor.js"></script><script type="module" src="./site.js"></script>
+</body>
+</html>

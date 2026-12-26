@@ -1,0 +1,21 @@
+const PREF_KEY='argos-team-preferences-v1';
+const CONSENT_COOKIE='argos_consent';
+const $=selector=>document.querySelector(selector);
+function readPrefs(){try{return JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}catch{return {}}}
+function writePrefs(value){if(readConsent()?.preferences!==true)return false;try{localStorage.setItem(PREF_KEY,JSON.stringify(value));return true}catch{return false}}
+function setTheme(theme){document.documentElement.dataset.theme=theme;document.body.dataset.theme=theme;const button=$('#theme-toggle');if(button){button.textContent=theme==='light'?'☾':'☼';button.setAttribute('aria-label',theme==='light'?'فعال‌کردن پوسته تاریک':'فعال‌کردن پوسته روشن');}const other=$('#theme-toggle-secondary');if(other)other.textContent=theme==='light'?'بازگشت به پوسته تاریک':'فعال‌کردن پوسته روشن';}
+function toggleTheme(){const current=document.body.dataset.theme||document.documentElement.dataset.theme||'dark';const next=current==='light'?'dark':'light';setTheme(next);writePrefs({...readPrefs(),theme:next});}
+function getCookie(name){const prefix=`${name}=`;return document.cookie.split(';').map(part=>part.trim()).find(part=>part.startsWith(prefix))?.slice(prefix.length)||'';}
+function storeConsent(value){const secure = location.protocol === 'https:' ? '; Secure' : '';document.cookie=`${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(value))}; Max-Age=${60*60*24*180}; Path=/; SameSite=Lax${secure}`;if(value.preferences)writePrefs({...readPrefs(),theme:document.body.dataset.theme||'dark'});else{const prefs=readPrefs();delete prefs.theme;try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch{}}const banner=$('#cookie-consent');if(banner)banner.hidden=true;showToast('تنظیمات حریم خصوصی ذخیره شد.');}
+function showToast(message){const toast=$('#toast');if(!toast)return;toast.textContent=message;toast.classList.add('is-visible');window.clearTimeout(showToast.timer);showToast.timer=window.setTimeout(()=>toast.classList.remove('is-visible'),2500);}
+function readConsent(){try{return JSON.parse(decodeURIComponent(getCookie(CONSENT_COOKIE)))}catch{return null}}
+function openCookieSettings(){const banner=$('#cookie-consent');if(!banner)return;const consent=readConsent();const pref=$('#cookie-preferences');if(pref)pref.checked=consent?.preferences!==false;banner.hidden=false;}
+function setupConsent(){const banner=$('#cookie-consent');if(!banner)return;const existing=readConsent();if(!existing)banner.hidden=false;else banner.hidden=true;$('#cookie-accept')?.addEventListener('click',()=>storeConsent({essential:true,preferences:true,analytics:false,marketing:false,updatedAt:new Date().toISOString()}));$('#cookie-essential')?.addEventListener('click',()=>storeConsent({essential:true,preferences:false,analytics:false,marketing:false,updatedAt:new Date().toISOString()}));$('#cookie-save-preferences')?.addEventListener('click',()=>storeConsent({essential:true,preferences:$('#cookie-preferences')?.checked===true,analytics:false,marketing:false,updatedAt:new Date().toISOString()}));$('#cookie-settings')?.addEventListener('click',openCookieSettings);$('#open-cookie-settings')?.addEventListener('click',openCookieSettings);$('#cookie-details')?.addEventListener('click',()=>{const details=$('#cookie-details-text');details.hidden=!details.hidden;$('#cookie-details').textContent=details.hidden?'جزئیات بیشتر':'بستن جزئیات';});}
+function setupPwa(){if(!('serviceWorker'in navigator)||!/^https?:$/.test(location.protocol))return;navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('PWA service worker registration failed:',error));}
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;const button=$('#install-app');if(button)button.hidden=false;});
+$('#install-app')?.addEventListener('click',async()=>{if(!installPrompt){showToast('برای نصب، از منوی مرورگر گزینه Add to Home Screen را انتخاب کن.');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#install-app').hidden=true;});
+const prefs=readPrefs();setTheme(readConsent()?.preferences===true&&prefs.theme==='light'?'light':'dark');
+$('#theme-toggle')?.addEventListener('click',toggleTheme);
+$('#theme-toggle-secondary')?.addEventListener('click',toggleTheme);
+setupConsent();setupPwa();

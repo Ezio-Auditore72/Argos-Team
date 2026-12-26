@@ -1,30 +1,46 @@
 # QA Report — ARGOS TEAM / AV72 Studio
 
+## Source baseline
+
+Updated from the live repository `Ezio-Auditore72/Argos-Team` (default branch `main`). The existing 25 lesson records and original homepage/library have been preserved and extended.
+
 ## Automated checks
-- `app.js`: passed `node --check`
-- `lessons.js`: passed `node --check`
-- Lesson data preserved from previous ARGOS TEAM release (25 lesson records).
-- CSS contains responsive overrides for <=760px, <=420px, <=350px and reduced-motion preferences.
-- Consent UI and essential-consent cookie logic added.
-- No analytics or advertising scripts/cookies introduced.
 
-## Responsive scenarios addressed in CSS
-- 320–420px: compact header, wrapped hero actions, single-column cards, compact reader controls, full-screen reader.
-- 421–760px: mobile navigation, vertically stacked hero, compact art, horizontal filter scroller, single-column lesson grid, full-screen reader.
-- Tablet and desktop: original multi-column layouts retained, with mobile overrides isolated to narrow viewports.
-- Safe-area aware viewport meta retained; dialog uses dynamic viewport height on mobile.
+- `node --check` passed for `app.js`, `lessons.js`, `academy.js`, `editor.js`, `site.js` and `sw.js`.
+- JSON parsing passed for `content.json` and `manifest.webmanifest`.
+- XML parsing passed for `sitemap.xml`.
+- Static HTML audit found no duplicate IDs in `index.html`, `academy.html` or `editor.html`.
+- Static local-reference audit found no missing local CSS, JavaScript, icon, manifest or page paths in those HTML files.
+- Lesson catalogue: 25 base lesson records retained; the original `lessons.js` data file is unchanged.
+- Updated browser-local editor drafts now also preview on the homepage when the network is unavailable.
 
-## Functional additions
-- Cookie consent stored in `argos_consent` for 180 days; settings can be reopened from footer.
-- Reading progress and completed lessons remain local to the browser.
-- Favorite lessons stored in localStorage and can be filtered from the category strip.
-- Existing search, category filter, sorting, direct lesson links, quiz feedback, focus mode and font sizing retained.
+## New functionality
+
+- Added `academy.html` student dashboard and static learning workspace.
+- Added seven category learning paths with per-path progress from local completion records.
+- Added full-text lesson search over metadata, objectives, chapters, practice and quiz questions.
+- Added randomized timed quizzes from existing lesson question bank, scoring and explanations.
+- Added local assignment drafts and TXT export.
+- Added per-lesson local notes and export.
+- Added local achievements and printable, non-verifiable completion certificates.
+- Added personal Q&A storage, static announcements, read-state and FAQ.
+- Added local content editor with JSON import/export for lesson overrides, course descriptions, announcements and FAQs.
+- Added privacy categories, theme preferences, PWA manifest/service worker, sitemap and robots file.
+- Maintained the brand distinction: ARGOS TEAM is the original creator; AV72 Studio maintains and updates the site.
+
+## Static-hosting limitations
+
+GitHub Pages does not execute PHP or other server-side runtimes. This version therefore does not implement central accounts, secure online admin authorization, a shared database, teacher-side assignment grading, public Q&A backend, server Push notifications or centrally verifiable certificates. The editor is intentionally local-only and does not contain a secret or GitHub token.
+
+## Tests not performed / blocked
+
+- A live browser automation pass could not be completed in this environment because browser navigation was blocked by the execution environment. No claim is made that interactive browser workflows passed.
+- No real-device visual check, screen-reader audit, Lighthouse run, Core Web Vitals measurement, or production GitHub Pages deployment test has been performed.
 
 ## Manual QA still required
-A real-device/browser pass was not available in this build environment. Before production, verify:
-1. iOS Safari and Android Chrome at 320px, 360px, 390px and 430px widths.
-2. Open/close mobile menu and lesson dialog; check no horizontal overflow.
-3. Cookie banner buttons and settings entry point on HTTPS hosting.
-4. Reader controls fit at 320px and browser zoom 200%.
-5. Keyboard navigation, screen reader announcements and reduced-motion behavior.
-6. If analytics, embeds or other third-party services are added later, update the consent categories and privacy notice before enabling them.
+
+- Run on real Android Chrome and iOS Safari at 320, 360, 390 and 430 px widths.
+- Confirm page layouts at 200% zoom and with keyboard-only/screen-reader navigation.
+- Verify PWA installation prompts and offline cache on an actual HTTPS deployment.
+- Verify GitHub Pages deployment from the chosen branch and ensure the service worker serves the new release.
+- Inspect Core Web Vitals using browser tooling; no field performance measurement has been performed here.
