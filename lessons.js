@@ -1,4 +1,4 @@
-/* ARGOS ACADEMY | 25 structured Persian learning modules | v1.0 */
+/* ARGOS TEAM by AV72 Studio | 25 structured Persian learning modules | v1.0 */
 const lessons = [
   {
     id: 1, slug: "مبانی-کامپیوتر",
