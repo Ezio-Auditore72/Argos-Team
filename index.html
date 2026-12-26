@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="ARGOS ACADEMY؛ مسیرهای آموزشی علوم کامپیوتر و امنیت سایبری">
+  <title>ARGOS ACADEMY | آکادمی آموزش سایبری</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">A</span><span>ARGOS <small>ACADEMY</small></span></a>
+  <nav><a href="#courses">مسیرهای آموزشی</a><a href="#about">درباره آکادمی</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">LEARN • BUILD • DEFEND</div>
+    <h1>دانش، اولین لایه‌ی <span>دفاع</span> است.</h1>
+    <p>۲۵ مسیر آموزشی ساختاریافته برای یادگیری علوم کامپیوتر، شبکه، برنامه‌نویسی و امنیت سایبری.</p>
+    <a class="primary" href="#courses">مشاهده آموزش‌ها <span>←</span></a>
+    <div class="hero-stats"><div><b id="lesson-count">۲۵</b><small>جزوه آموزشی</small></div><div><b>۵</b><small>حوزه یادگیری</small></div><div><b>۳</b><small>سطح آموزشی</small></div></div>
+  </section>
+  <section id="courses" class="courses">
+    <div class="section-head"><div><div class="eyebrow">LEARNING LIBRARY</div><h2>کتابخانه آموزش‌ها</h2><p>یک درس را انتخاب کن تا جزوه، تمرین و آزمون آن را ببینی.</p></div>
+      <input id="search" type="search" placeholder="جست‌وجوی آموزش..." aria-label="جست‌وجوی آموزش">
+    </div>
+    <div id="filters" class="filters"></div>
+    <div id="lesson-grid" class="lesson-grid" aria-live="polite"></div>
+  </section>
+  <section id="about" class="about"><div class="eyebrow">ABOUT ARGOS</div><h2>یادگیری مسئولانه، مهارت ماندگار</h2><p>تمام تمرین‌های امنیتی این آکادمی باید فقط در محیط‌های آموزشی ایزوله و سامانه‌هایی انجام شوند که مجوز صریح بررسی آن‌ها را داری.</p></section>
+</main>
+<footer>ARGOS ACADEMY <span>آموزش برای ساختن و محافظت کردن</span></footer>
+<dialog id="lesson-dialog"><button class="close" id="close-dialog" aria-label="بستن">×</button><div id="lesson-detail"></div></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>
